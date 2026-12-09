@@ -14,7 +14,7 @@ namespace CozyCushions
 		{    
             Settings.OnLoad();
             layerMask |= 1 << 17; // gear layer
-            layerMask |= 1 << 19; // InteractiveProp layer
+            layerMask |= 1 << 19; // InteractiveProp layer           
         }
               
 
@@ -34,6 +34,11 @@ namespace CozyCushions
                         foundSitItem.Sit();                       
                     }
                 }
+            }
+
+            if (InputManager.GetKeyDown(InputManager.m_CurrentContext, Settings.options.standupButton))
+            {
+                SitOnMe.StandUp();
             }
         }
     }

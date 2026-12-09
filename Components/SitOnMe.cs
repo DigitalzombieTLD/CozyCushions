@@ -21,7 +21,7 @@ namespace CozyCushions
 
         public static SitOnMe _currentlySittingOn;
 
-        public enum FluffType { None, PillowDZ, PillowHL, Sofa, Chair, ArmChair, Bed, Bedroll, Bench, CushionedChair, CushionedBench, Toilet, BedrollBearskin, Stool, Bunkbed, Moosepelt, Wolfpelt, Stagpelt, Rabbitpelt, Bearpelt };
+        public enum FluffType { None, PillowDZ, PillowHL, Sofa, Chair, ArmChair, Bed, Bedroll, Bench, CushionedChair, CushionedBench, Toilet, BedrollBearskin, Stool, Bunkbed, Moosepelt, Wolfpelt, Stagpelt, Rabbitpelt, Bearpelt, Tent, TentBear };
         public FluffType _fluffType;
         private bool _isSetup = false;
         private bool _isBeingSitOn = false;
@@ -53,7 +53,9 @@ namespace CozyCushions
             { FluffType.Rabbitpelt, new Vector3(0, 0, 0) },
             { FluffType.Stagpelt, new Vector3(0, 0, 0) },
             { FluffType.Moosepelt, new Vector3(0, 0, 0) },
-            { FluffType.Toilet, new Vector3(0, 0.50f, 0) }
+            { FluffType.Toilet, new Vector3(0, 0.50f, 0) },
+            { FluffType.Tent, new Vector3(0.815f,-0.2f, 0.009f) },
+            { FluffType.TentBear, new Vector3(0.273f, 0.039f, 0.035f) }
         };
 
         private static float m_StartCameraFOV;
@@ -164,10 +166,7 @@ namespace CozyCushions
             _playerIsSitting = false;
             _currentlySittingOn = null;
 
-            MelonLogger.Msg("Standing up ...");
-            GameManager.GetVpFPSPlayer().EnableCrouch(false);
-        
-
+            MelonLogger.Msg("Standing up ...");           
             GameManager.GetVpFPSCamera().m_PanViewCamera.m_IsDetachedFromPlayer = false;
             //GameManager.GetPlayerManagerComponent().SetControlMode(PlayerControlMode.Normal);
             GameManager.GetPlayerManagerComponent().EnableCharacterController();
@@ -184,7 +183,32 @@ namespace CozyCushions
             GameManager.GetVpFPSCamera().StopNearPlaneOverride();
 
             GameManager.GetPlayerManagerComponent().StickPlayerToGround();
-            
+
+            bool isInTent = false;
+            RaycastHit hit;
+
+            if (Physics.Raycast(GameManager.GetMainCamera().transform.position, GameManager.GetMainCamera().transform.TransformDirection(Vector3.up), out hit, 1f, CozyCushionsMain.layerMask))
+            {
+                string hitObjectName = hit.collider.gameObject.name;
+
+                if (hit.transform.gameObject.name.Contains("Collisions"))
+                {
+                    if (hit.transform.gameObject.transform.parent != null && hit.transform.gameObject.transform.parent.name.Contains("Tent"))
+                    {
+                        isInTent = true;
+                    }
+                }
+            }
+                
+            if(isInTent)
+            {
+                GameManager.GetVpFPSPlayer().EnableCrouch(true);
+            }
+            else
+            {
+                GameManager.GetVpFPSPlayer().EnableCrouch(false);
+            }
+
         }
 
         private Vector3 GetSitPosition()
@@ -357,6 +381,20 @@ namespace CozyCushions
                 _sitAudioID = Il2CppAK.EVENTS.PLAY_SNDINVCLOTHSMALL;
                 return;
             }
+
+            if (_objectName.Contains("TentBear"))
+            {
+                _fluffType = FluffType.TentBear;
+                _sitAudioID = Il2CppAK.EVENTS.PLAY_SNDINVCLOTHHEAVY;
+                return;
+            }
+
+            if (_objectName.Contains("Tent") && !_objectName.Contains("TentBear"))
+            {
+                _fluffType = FluffType.Tent;
+                _sitAudioID = Il2CppAK.EVENTS.PLAY_SNDINVCLOTHHEAVY;
+                return;
+            }
         }
 
         public void Awake()
@@ -460,6 +498,18 @@ namespace CozyCushions
                 {
                     GameManager.GetFreezingComponent().m_TemperatureBonusFromRunning = 5.0f;
                     GameManager.GetFreezingComponent().m_MaxTemperatureBonusFromRunning = 5.0f;
+                    GameManager.GetFreezingComponent().m_HoldRunningTemperatureBonusMinutes = 60f;
+                }
+                else if (_fluffType == FluffType.Tent)
+                {
+                    GameManager.GetFreezingComponent().m_TemperatureBonusFromRunning = 5.5f;
+                    GameManager.GetFreezingComponent().m_MaxTemperatureBonusFromRunning = 5.5f;
+                    GameManager.GetFreezingComponent().m_HoldRunningTemperatureBonusMinutes = 60f;
+                }
+                else if (_fluffType == FluffType.TentBear)
+                {
+                    GameManager.GetFreezingComponent().m_TemperatureBonusFromRunning = 6.5f;
+                    GameManager.GetFreezingComponent().m_MaxTemperatureBonusFromRunning = 6.5f;
                     GameManager.GetFreezingComponent().m_HoldRunningTemperatureBonusMinutes = 60f;
                 }
                 else if (_fluffType == FluffType.Toilet)
