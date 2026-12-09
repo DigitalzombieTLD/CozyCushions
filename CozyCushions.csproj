@@ -94,8 +94,10 @@
         <Reference Include="Unity.Mathematics" />
         <Reference Include="Unity.TextMeshPro" />
         <Reference Include="UnityEngine.AssetBundleModule" />
-        <Reference Include="UnityEngine.CoreModule" />
         <Reference Include="UnityEngine" />
+        <Reference Include="UnityEngine.CoreModule">
+          <HintPath>..\..\..\..\Steam\steamapps\common\TheLongDark\MelonLoader\Il2CppAssemblies\UnityEngine.CoreModule_Funky.dll</HintPath>
+        </Reference>
         <Reference Include="UnityEngine.InputLegacyModule" />
         <Reference Include="UnityEngine.InputModule" />
         <Reference Include="UnityEngine.Il2CppAssetBundleManager" />

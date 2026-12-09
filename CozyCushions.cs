@@ -7,6 +7,8 @@ namespace CozyCushions
 {
 	public class CozyCushionsMain : MelonMod
 	{
+        public static bool disableInput = false;
+
         public static int layerMask = 0;
         public override void OnInitializeMelon()
 		{    
@@ -32,7 +34,7 @@ namespace CozyCushions
                         foundSitItem.Sit();                       
                     }
                 }
-            }           
+            }
         }
     }
 }

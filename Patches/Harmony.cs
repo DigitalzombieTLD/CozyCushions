@@ -1,8 +1,5 @@
 ﻿using MelonLoader;
 using UnityEngine;
-using Il2CppInterop;
-using Il2CppInterop.Runtime.Injection; 
-using System.Collections;
 using Il2Cpp;
 
 namespace CozyCushions
@@ -115,14 +112,14 @@ namespace CozyCushions
     {
         public static bool Prefix(ref uConsole __instance, ref string commandWithArgs)
         {
-            if(SitOnMe._playerIsSitting)
+            if (SitOnMe._playerIsSitting)
             {
                 if (commandWithArgs.Contains("unsit") || commandWithArgs.Contains("stand"))
                 {
                     SitOnMe.StandUp();
                     return false;
                 }
-            }            
+            }
 
             return true;
         }
