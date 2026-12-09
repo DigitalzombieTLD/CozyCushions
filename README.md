@@ -1,4 +1,4 @@
-## CozyCushions for TheLongDark v1.7.0
+## CozyCushions for TheLongDark
 
 ![Screenshot](https://github.com/DigitalzombieTLD/ModListJson/blob/3a3021fd7542b5fd6a03d614dce9f3e7cbcf4442/list_icon_cozycushions.png)
 
@@ -12,25 +12,25 @@ Adds 14 craftable pillows to the game. You can sit on them!
 
 |Type|Temperature bonus|Fatigue gain|
 | ------------- | ------------- | ------------- |
-|Pillow (modded)| 2캜|-30%|
-|Pillow (vanilla)| 2캜|-30%|
-|Cushioned bench| 2캜|-30%|
-|Cushioned chair| 2캜|-30%|
-|Armchair| 2캜|-40%|
-|Sofa| 2캜|-40%|
-|Wolfhide (cured)| 2캜|-30%|
-|Leatherhide (cured)| 2캜|-30%|
-|Bearhide (cured)| 3캜|-40%|
-|Moosehide (cured)| 3캜|-50%|
-|Rabbithide (cured)| 1캜|-20%|
-|Bed| 4캜|-50%|
-|Bunkbed| 4캜|-50%|
-|Bedroll| 4캜|-50%|
-|Bearskin bedroll| 5캜|-50%|
-|Toilet|-2캜|+20%|
-|Bench| 0캜|-20%|
-|Stool| 0캜|-20%|
-|Chair| 0캜|-20%|
+|Pillow (modded)| 2째C|-30%|
+|Pillow (vanilla)| 2째C|-30%|
+|Cushioned bench| 2째C|-30%|
+|Cushioned chair| 2째C|-30%|
+|Armchair| 2째C|-40%|
+|Sofa| 2째C|-40%|
+|Wolfhide (cured)| 2째C|-30%|
+|Leatherhide (cured)| 2째C|-30%|
+|Bearhide (cured)| 3째C|-40%|
+|Moosehide (cured)| 3째C|-50%|
+|Rabbithide (cured)| 1째C|-20%|
+|Bed| 4째C|-50%|
+|Bunkbed| 4째C|-50%|
+|Bedroll| 4째C|-50%|
+|Bearskin bedroll| 5째C|-50%|
+|Toilet|-2째C|+20%|
+|Bench| 0째C|-20%|
+|Stool| 0째C|-20%|
+|Chair| 0째C|-20%|
 
 
 # Requires
